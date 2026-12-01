@@ -2,9 +2,9 @@ include_guard(GLOBAL)
 
 set(AGILITY_SDK_PATH "" CACHE PATH
   "Local Agility SDK root containing include and <architecture>/sdkbin")
-set(DXC_VERSION "1.10.2611" CACHE STRING
+set(DXC_VERSION "1.10.2611.19" CACHE STRING
   "Microsoft.Direct3D.DXC package version")
-set(AGILITY_SDK_VERSION "1.622" CACHE STRING
+set(AGILITY_SDK_VERSION "1.621" CACHE STRING
   "Microsoft.Direct3D.D3D12 package version")
 set(WARP_VERSION "1.0.23" CACHE STRING
   "Microsoft.Direct3D.WARP package version")
