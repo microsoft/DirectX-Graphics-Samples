@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Model' or '$(MSBuildProjectName)' == 'ModelViewer' or '$(MSBuildProjectName)' == 'ModelConverter'">
+    <VCPkgLocalAppDataDisabled>true</VCPkgLocalAppDataDisabled>
+  </PropertyGroup>
+</Project>

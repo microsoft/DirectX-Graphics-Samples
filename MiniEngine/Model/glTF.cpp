@@ -26,12 +26,18 @@ using namespace glTF;
 using namespace Graphics;
 using namespace Utility;
 
-void ReadFloats( json& list, float flt_array[] )
+void ReadFloatsSafe( json& list, float flt_array[], uint32_t count )
 {
     uint32_t i = 0;
     for (auto& flt : list)
+    {
+        if (i >= count)
+            break;
         flt_array[i++] = flt;
+    }
 }
+
+#define ReadFloats(list, flt_array ) ReadFloatsSafe(list, flt_array, _countof(flt_array))
 
 void glTF::Asset::ProcessNodes( json& nodes )
 {
