@@ -807,12 +807,6 @@ void D3D12nBodyGravity::OnRender()
 {
     try
     {
-        // Let the compute thread know that a new frame is being rendered.
-        for (int n = 0; n < ThreadCount; n++)
-        {
-            InterlockedExchange(&m_renderContextFenceValues[n], m_renderContextFenceValue);
-        }
-
         // Compute work must be completed before the frame can render or else the SRV 
         // will be in the wrong state.
         for (UINT n = 0; n < ThreadCount; n++)
@@ -824,6 +818,12 @@ void D3D12nBodyGravity::OnRender()
                 // compute work to complete.
                 ThrowIfFailed(m_commandQueue->Wait(m_threadFences[n].Get(), threadFenceValue));
             }
+        }
+        
+        // Let the compute thread know that a new frame is being rendered.
+        for (int n = 0; n < ThreadCount; n++)
+        {
+            InterlockedExchange(&m_renderContextFenceValues[n], m_renderContextFenceValue);
         }
 
         PIXBeginEvent(m_commandQueue.Get(), 0, L"Render");
